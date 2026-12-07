@@ -18,7 +18,7 @@ local redstones = {}
 local threshold = 10^6
 local controller
 
---Machine Collection - no looping required
+--Auxiliaries Collection - no looping required
 for address, c in component.list() do
     if c == 'gt_machine' then
         local m = component.proxy(address)
@@ -37,6 +37,7 @@ for address, c in component.list() do
     end
 
 end
+local auxiliaries = {machines, transposers, redstones}
 
 --Water Collection
 local fluids = subnet.getFluidsInNetwork()
@@ -58,10 +59,10 @@ for name, m in pairs(machines) do
 end
 
 --Water Line
+
 for i, w in ipairs(waters) do
     local amount = w.amount
     print(w.label .. ' level: ' .. amount .. ' mB')
-    local auxiliaries = {machines, transposers, redstones}
     if amount < threshold and line[i](mainnet, auxiliaries) then
         --controller.setWorkAllowed(true)
         print('Running Step ' .. i)

@@ -1,9 +1,9 @@
 local function run(me, aux)
     local flocculator = aux[1]['multimachine.purificationunitflocculator']
     local polyAlCl
-    for k,a in pairs(aux[2]) do
-        if type(a) == 'transposer' and a.getFluidInTank(sides.north)[1].label == 'Polyaluminium Chloride' then
-            polyAlCl = a
+    for k,t in pairs(aux[2]) do
+        if t.getFluidInTank(sides.north)[1].label == 'Polyaluminium Chloride' then
+            polyAlCl = t
         end
     end
 
