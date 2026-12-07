@@ -2,9 +2,15 @@ local function run(me, aux)
     local flocculator = aux[1]['multimachine.purificationunitflocculator']
     local polyAlCl
     for k,t in pairs(aux[2]) do
-        if t.getFluidInTank(sides.north)[1].label == 'Polyaluminium Chloride' then
+        local fluid = t.getFluidInTank(sides.north)
+        if fluid and fluid[1] and fluid[1].label == 'Polyaluminium Chloride' then
             polyAlCl = t
         end
+    end
+
+    if not polyAlCl then
+        print('Polyaluminium Chloride not found on the north side of any transposer')
+        return false
     end
 
     --Remove any existing pAlCl from the input hatch
