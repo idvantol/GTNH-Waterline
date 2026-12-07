@@ -1,12 +1,12 @@
 local line = {
-    require('Tier1'),
-    require('Tier2'),
-    require('Tier3'),
-    require('Tier4'),
-    require('Tier5'),
-    require('Tier6'),
-    require('Tier7'),
-    require('Tier8')
+    require('Tier1')
+    , require('Tier2')
+    , require('Tier3')
+    , require('Tier4')
+    --, require('Tier5')
+    --, require('Tier6')
+    --, require('Tier7')
+    --, require('Tier8')
 }
 
 local component = require("component")
