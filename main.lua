@@ -9,7 +9,7 @@ local line = {
     --, require('Tier8')
 }
 
-local component = require("component")
+local component = require('component')
 local mainnet = component.me_interface
 local subnet = component.me_controller
 local machines = {}
