@@ -1,7 +1,14 @@
 local function run(me, aux)
     local phadjustment = aux[1]['multimachine.purificationunitphadjustment']
-    local HCl = me.getItemsInNetwork({label = 'Hydrochloric Acid'})
-    local NaOH = me.getItemsInNetwork({label = 'Sodium Hydroxide Dust'})
+    local fluids = me.getFluidsInNetwork({label = 'Hydrochloric Acid'})
+    local HCl
+    for k,f in pairs(fluids) do
+        if f.label == 'Hydrochloric Acid' then
+            HCl = f
+        end
+    end
+    local NaOH = me.getItemsInNetwork({label = 'Sodium Hydroxide Dust'})[1]
+    
     
     if HCl.size < 10000 or NaOH.size < 100 then
         local cpu = me.getCpus()
