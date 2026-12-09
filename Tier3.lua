@@ -1,4 +1,5 @@
 local function run(me, aux)
+    --[[
     local flocculator = aux[1]['multimachine.purificationunitflocculator']
     local polyAlCl
     for k,t in pairs(aux[2]) do
@@ -24,6 +25,9 @@ local function run(me, aux)
         print('Polyaluminium Chloride is replenishing')
         return false
     end
+    ]]
+    print('Tier3.lua test')
+    return false
 end
 
 return run
