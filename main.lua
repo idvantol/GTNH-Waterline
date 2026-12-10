@@ -1,6 +1,5 @@
 local function run(tier)
     local component = require('component')
-    local socket = require('socket')
     local mainnet = component.me_interface
     local subnet = component.me_controller
     local machines = {}
@@ -29,7 +28,7 @@ local function run(tier)
     end
     local auxiliaries = { machines, transposers, redstones }
 
-    --Water Collection
+    --Water Collection - no looping required
     local fluids = subnet.getFluidsInNetwork()
     local waters = {}
     local lines = {}
@@ -52,11 +51,10 @@ local function run(tier)
     end
 
 
-
-    local startTime = socket.gettime()
+    local startTime = os.clock()
     local timer = 15
     while true do
-        local currentTime = socket.gettime()
+        local currentTime = os.clock()
         if currentTime - startTime > timer then
             --Machine Disable
             for name, m in pairs(machines) do
