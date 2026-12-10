@@ -1,5 +1,6 @@
 local function run(tier)
     local component = require('component')
+    local socket = require('socket')
     local mainnet = component.me_interface
     local subnet = component.me_controller
     local machines = {}
@@ -32,32 +33,52 @@ local function run(tier)
     local fluids = subnet.getFluidsInNetwork()
     local waters = {}
     local lines = {}
+    local unknownWater
     for i = 1, tier do
         lines[i] = require('Tier' .. i)
-        local f = fluids[i]
-        local waterNumber = tonumber(string.sub(f.label,-2,-2))
-        if waterNumber ~= nil then
-            waters[waterNumber] = f
-            print(f.label)
+        if i < #fluids then
+            local f = fluids[i]
+            local waterNumber = tonumber(string.sub(f.label, -2, -2))
+            if waterNumber then
+                waters[waterNumber] = f
+                --print(f.label)
+            end
+        else
+            unknownWater = { amount = 0, label = 'Unknown Water (Grade ' .. i .. ')' }
         end
     end
-
-    --Machine Disable
-    for name, m in pairs(machines) do
-        m.setWorkAllowed(false)
+    if not unknownWater then
+        table.insert(waters, unknownWater)
     end
 
-    --Water Line
-    for i, w in ipairs(waters) do
-        local amount = w.amount
-        print(w.label .. ' level: ' .. amount .. ' mB')
-        if amount < threshold and lines[i](mainnet, auxiliaries) then
-            --controller.setWorkAllowed(true)
-            print('Running Step ' .. i)
-            break
-        else
-            print('Checking for other available steps')
+
+
+    local startTime = socket.gettime()
+    local timer = 15
+    while true do
+        local currentTime = socket.gettime()
+        if currentTime - startTime > timer then
+            --Machine Disable
+            for name, m in pairs(machines) do
+                m.setWorkAllowed(false)
+            end
+
+            --Water Line
+            for i, w in ipairs(waters) do
+                local amount = w.amount
+                print(w.label .. ' level: ' .. amount .. ' mB')
+                if amount < threshold and lines[i](mainnet, auxiliaries) then
+                    --controller.setWorkAllowed(true)
+                    print('Running Step ' .. i)
+                    break
+                else
+                    print('Checking for other available steps')
+                end
+            end
+            print('All steps completed\nWaiting ' .. timer .. ' seconds until the next check')
+            startTime = currentTime
         end
     end
 end
+
 return run
