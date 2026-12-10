@@ -50,12 +50,12 @@ local function run(tier)
         table.insert(waters, unknownWater)
     end
 
-
-    local startTime = os.clock()
+    
+    local startTime = os.time()
     local timer = 5
     while true do
-        local currentTime = os.clock()
-        if currentTime - startTime > timer then
+        local currentTime = os.time()
+        if os.difftime(currentTime, startTime) > timer then
             --Machine Disable
             for name, m in pairs(machines) do
                 m.setWorkAllowed(false)
