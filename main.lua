@@ -38,6 +38,7 @@ local function run(tier)
         local waterNumber = tonumber(string.sub(f.label,-2,-2))
         if waterNumber ~= nil then
             waters[waterNumber] = f
+            print(f.label)
         end
     end
 
@@ -47,7 +48,6 @@ local function run(tier)
     end
 
     --Water Line
-
     for i, w in ipairs(waters) do
         local amount = w.amount
         print(w.label .. ' level: ' .. amount .. ' mB')
