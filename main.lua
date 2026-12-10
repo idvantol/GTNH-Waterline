@@ -36,6 +36,7 @@ local function run(tier)
         lines[i] = 'Tier' .. i
         local f = fluids[i]
         local waterNumber = tonumber(string.sub(f.label,-2,-2))
+        print(waterNumber, f)
         if waterNumber ~= nil then
             waters[waterNumber] = f
         end
