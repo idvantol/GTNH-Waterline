@@ -52,7 +52,7 @@ local function run(tier)
 
     
     local startTime = os.time()
-    local timer = 5
+    local timer = 120
     while true do
         local currentTime = os.time()
         if os.difftime(currentTime, startTime) > timer then
@@ -75,6 +75,7 @@ local function run(tier)
             end
             print('All steps completed\nWaiting ' .. timer .. ' seconds until the next check')
             startTime = currentTime
+            os.sleep(10)
         end
     end
 end
