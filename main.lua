@@ -78,6 +78,7 @@ local function run(tier)
         else
             os.sleep(10)
         end
+        break
     end
 end
 
