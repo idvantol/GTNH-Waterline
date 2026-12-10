@@ -9,7 +9,6 @@ local function run(me, aux)
     end
     local NaOH = me.getItemsInNetwork({label = 'Sodium Hydroxide Dust'})[1]
     
-    
     if HCl.size < 10000 or NaOH.size < 100 then
         local cpu = me.getCpus()
         local HClCraft = me.getCraftables({label = 'Hydrochloric Acid'})
