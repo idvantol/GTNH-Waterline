@@ -1,5 +1,10 @@
 local function run(me, aux)
     local clarifier = aux[1]['multimachine.purificationunitclarifier']
+    if clarifier.hasWork() then
+        clarifier.setWorkAllowed(false)
+        return true
+    end
+
     local carbonMesh = me.getItemsInNetwork({label = 'Activated Carbon Filter Mesh'})[1]
 
     if carbonMesh.size < 10 then
@@ -9,6 +14,7 @@ local function run(me, aux)
         for i, c in ipairs(cpu) do
             if c.cpu.finalOutput().label == carbonMeshCraft.label then
                 isAlreadyCrafting = true
+                break
             end
         end
         if isAlreadyCrafting or carbonMeshCraft.request(10).isComputing() then

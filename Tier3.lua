@@ -1,11 +1,16 @@
 local function run(me, aux)
     local sides = require('sides')
     local flocculator = aux[1]['multimachine.purificationunitflocculator']
+    if flocculator.hasWork() then
+        flocculator.setWorkAllowed(false)
+        return true
+    end
     local polyAlCl
     for k,t in pairs(aux[2]) do
         local fluid = t.getFluidInTank(sides.north)
-        if fluid and fluid[1] and fluid[1].label == 'Polyaluminium Chloride' then
+        if fluid and fluid[1].label == 'Polyaluminium Chloride' then
             polyAlCl = t
+            break
         end
     end
 

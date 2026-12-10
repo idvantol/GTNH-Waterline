@@ -68,6 +68,8 @@ local function run(tier)
                 if amount < threshold and lines[i](mainnet, auxiliaries) then
                     --controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
+                    os.sleep(1)
+                    lines[i](mainnet, auxiliaries) --Management programs as applicable
                     break
                 else
                     print('Checking for other available steps')
