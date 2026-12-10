@@ -1,5 +1,5 @@
 local function run(me, aux)
-    sides = require('sides')
+    local sides = require('sides')
     local flocculator = aux[1]['multimachine.purificationunitflocculator']
     local polyAlCl
     for k,t in pairs(aux[2]) do
