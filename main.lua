@@ -52,7 +52,7 @@ local function run(tier)
 
 
     local startTime = os.clock()
-    local timer = 15
+    local timer = 5
     while true do
         local currentTime = os.clock()
         if currentTime - startTime > timer then
