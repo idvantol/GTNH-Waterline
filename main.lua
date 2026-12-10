@@ -1,5 +1,6 @@
 local function run(tier)
     local component = require('component')
+    local computer = require('computer')
     local mainnet = component.me_interface
     local subnet = component.me_controller
     local machines = {}
@@ -28,34 +29,33 @@ local function run(tier)
     end
     local auxiliaries = { machines, transposers, redstones }
 
-    --Water Collection - no looping required
-    local fluids = subnet.getFluidsInNetwork()
-    local waters = {}
-    local lines = {}
-    local unknownWater
-    for i = 1, tier do
-        lines[i] = require('Tier' .. i)
-        if i < #fluids then
-            local f = fluids[i]
-            local waterNumber = tonumber(string.sub(f.label, -2, -2))
-            if waterNumber then
-                waters[waterNumber] = f
-                --print(f.label)
-            end
-        else
-            unknownWater = { amount = 0, label = 'Unknown Water (Grade ' .. i .. ')' }
-        end
-    end
-    if not unknownWater then
-        table.insert(waters, unknownWater)
-    end
-
-    
-    local startTime = os.time()
+    local startTime = computer.uptime()
     local timer = 120
     while true do
-        local currentTime = os.time()
-        if os.difftime(currentTime, startTime) > timer then
+        local currentTime = computer.uptime()
+        if currentTime - startTime > timer then
+            --Water Collection
+            local fluids = subnet.getFluidsInNetwork()
+            local waters = {}
+            local lines = {}
+            local unknownWater
+            for i = 1, tier do
+                lines[i] = require('Tier' .. i)
+                if i < #fluids then
+                    local f = fluids[i]
+                    local waterNumber = tonumber(string.sub(f.label, -2, -2))
+                    if waterNumber then
+                        waters[waterNumber] = f
+                        --print(f.label)
+                    end
+                else
+                    unknownWater = { amount = 0, label = 'Unknown Water (Grade ' .. i .. ')' }
+                end
+            end
+            if not unknownWater then
+                table.insert(waters, unknownWater)
+            end
+
             --Machine Disable
             for name, m in pairs(machines) do
                 m.setWorkAllowed(false)
