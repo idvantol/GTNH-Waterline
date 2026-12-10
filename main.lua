@@ -33,10 +33,9 @@ local function run(tier)
     local waters = {}
     local lines = {}
     for i = 1, tier do
-        lines[i] = 'Tier' .. i
+        lines[i] = require('Tier' .. i)
         local f = fluids[i]
         local waterNumber = tonumber(string.sub(f.label,-2,-2))
-        print(waterNumber, f)
         if waterNumber ~= nil then
             waters[waterNumber] = f
         end
