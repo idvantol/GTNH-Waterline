@@ -73,9 +73,9 @@ local function run(tier)
                     print('Checking for other available steps')
                 end
             end
+            os.sleep(10)
             print('All steps completed\nWaiting ' .. timer .. ' seconds until the next check')
             startTime = currentTime
-            os.sleep(10)
         end
     end
 end
