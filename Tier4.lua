@@ -6,6 +6,7 @@ local function run(me, aux)
     for k,f in pairs(fluids) do
         if f.label == 'Hydrochloric Acid' then
             HCl = f
+            break
         end
     end
     local NaOH = me.getItemsInNetwork({label = 'Sodium Hydroxide Dust'})[1]
@@ -20,6 +21,7 @@ local function run(me, aux)
             local craftingOutput = c.cpu.finalOutput().label
             if craftingOutput == HClCraft.label then
                 isHClCrafting = true
+                break
             end
         end
 
@@ -41,6 +43,7 @@ local function run(me, aux)
             local craftingOutput = c.cpu.finalOutput().label
             if craftingOutput == NaOH.label then
                 isNaOHCrafting = true
+                break
             end
         end
 

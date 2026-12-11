@@ -14,6 +14,7 @@ local function run(me, aux)
             local craftingOutput = c.cpu.finalOutput().label
             if craftingOutput == plasmaCraft.label then
                 isPlasmaCrafting = true
+                break
             end
         end
 
@@ -34,6 +35,7 @@ local function run(me, aux)
             local craftingOutput = c.cpu.finalOutput().label
             if craftingOutput == coolantCraft.label then
                 isCoolantCrafting = true
+                break
             end
         end
 
