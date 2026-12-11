@@ -1,4 +1,4 @@
-local function run(tier)
+local function run(tier, threshold, debug)
     local component = require('component')
     local computer = require('computer')
     local mainnet = component.me_interface
@@ -6,7 +6,6 @@ local function run(tier)
     local machines = {}
     local transposers = {}
     local redstones = {}
-    local threshold = 10 ^ 6
     local controller
 
     --Auxiliaries Collection - no looping required
@@ -66,7 +65,7 @@ local function run(tier)
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')
                 if amount < threshold and lines[i](mainnet, auxiliaries) then
-                    --controller.setWorkAllowed(true)
+                    controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)
                     lines[i](mainnet, auxiliaries) --Management programs as applicable
@@ -80,7 +79,9 @@ local function run(tier)
         else
             os.sleep(10)
         end
-        break
+        if debug then
+            break
+        end
     end
 end
 
