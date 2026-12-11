@@ -64,12 +64,13 @@ local function run(tier, threshold, debug)
             end
 
             --Machine Disable
+            controller.setWorkAllowed(false)
             for name, m in pairs(machines) do
                 m.setWorkAllowed(false)
             end
 
             if debug then
-                lines[tier](mainnet, auxiliaries)
+                controller.setWorkAllowed(lines[tier](mainnet, auxiliaries))
                 print('Manually running Step ' .. tier)
                 os.sleep(1)
                 return lines[tier](mainnet, auxiliaries)
