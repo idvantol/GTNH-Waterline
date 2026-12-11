@@ -6,7 +6,7 @@ local function run(me, aux)
         local lensTransposer
         local swapSensor
         for k,t in pairs(aux[2]) do
-            if t.getAllStacks(sides.up) then
+            if t.getAllStacks(sides.up).getAll() then
                 lensTransposer = t
                 break
             end
