@@ -68,6 +68,9 @@ local function run(me, aux)
         while pHSensor and phadjustment.hasWork() do
             local pHLow = pHSensor.getInput(sides.west) > 0
             local pHHigh = pHSensor.getInput(sides.east) > 0
+            if debug then
+                print('High', pHHigh, 'Low', pHLow)
+            end
             if pHHigh and HClTransposer then
                 HClTransposer.transferFluid(sides.east, sides.down, 100)
             elseif pHLow and NaOHTransposer then
