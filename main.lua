@@ -13,6 +13,9 @@ local function run(tier, threshold, debug)
         if c == 'gt_machine' then
             local m = component.proxy(address)
             local name = m.getName()
+            if debug then
+                print(name)
+            end
             if name == 'multimachine.purifcationplant' then
                 controller = m
             elseif string.find(name, 'multimachine') ~= nil then
