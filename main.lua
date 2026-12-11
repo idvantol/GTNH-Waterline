@@ -7,6 +7,7 @@ local function run(tier, threshold, debug)
     local transposers = {}
     local redstones = {}
     local controller
+    local energyTier = {1, 1, 2, 2, 3, 3, 4, 5}
 
     -- Auxiliaries Collection - no looping required
     for address, c in component.list() do
@@ -81,7 +82,7 @@ local function run(tier, threshold, debug)
             for i, w in ipairs(waters) do
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')
-                if amount < threshold and lines[i](mainnet, auxiliaries) then
+                if amount < threshold * 4^(energyTier[tier] - energyTier[i]) and lines[i](mainnet, auxiliaries) then
                     controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)

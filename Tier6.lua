@@ -31,7 +31,7 @@ local function run(me, aux)
                 if i < 9 then
                     i = i + 1
                 else
-                    i = 1
+                    break
                 end
             end
             os.sleep(2)
