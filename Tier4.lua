@@ -72,9 +72,9 @@ local function run(me, aux)
                 print('High', pHHigh, 'Low', pHLow)
             end
             if pHHigh and HClTransposer then
-                HClTransposer.transferFluid(sides.east, sides.down, 100)
+                HClTransposer.transferFluid(sides.east, sides.down, 90)
             elseif pHLow and NaOHTransposer then
-                NaOHTransposer.transferItem(sides.west, sides.down, 10)
+                NaOHTransposer.transferItem(sides.west, sides.down, 9)
             else
                 print('pH is balanced')
                 return true
