@@ -60,12 +60,16 @@ local function run(tier, threshold, debug)
                 m.setWorkAllowed(false)
             end
 
+            if debug then
+                print('Running Step ' .. tier)
+                return lines[tier](mainnet, auxiliaries)
+            end
             --Water Line
             for i, w in ipairs(waters) do
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')
                 if amount < threshold and lines[i](mainnet, auxiliaries) then
-                    controller.setWorkAllowed(true)
+                    --controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)
                     lines[i](mainnet, auxiliaries) --Management programs as applicable
@@ -78,9 +82,6 @@ local function run(tier, threshold, debug)
             startTime = currentTime
         else
             os.sleep(10)
-        end
-        if debug then
-            break
         end
     end
 end
