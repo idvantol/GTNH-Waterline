@@ -39,7 +39,6 @@ local function run(me, aux)
     end
 
     if HCl.size > 0 and NaOH.size > 0 then
-        phadjustment.setWorkAllowed(true)
         --pH adjustment
         local pHSensor
         local HClTransposer
@@ -61,6 +60,9 @@ local function run(me, aux)
                     NaOHTransposer = t
                 end
             end
+        else
+            phadjustment.setWorkAllowed(true)
+            return true
         end
 
         while pHSensor and phadjustment.hasWork() do
