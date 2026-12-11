@@ -14,7 +14,7 @@ local function run(tier, threshold, debug)
             local m = component.proxy(address)
             local name = m.getName()
             if debug then
-                print(name)
+                print(name, m.address)
             end
             if name == 'multimachine.purifcationplant' then
                 controller = m
