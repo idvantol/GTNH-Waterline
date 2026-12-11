@@ -19,7 +19,7 @@ local function run(me, aux)
         return false
     end
 
-    --Remove any existing pAlCl from the input hatch
+    -- Remove any existing pAlCl from the input hatch
     polyAlCl.transferFluid(sides.south, sides.north, 1024000)
 
     if polyAlCl.getTankLevel(sides.north) >= 10^6 then

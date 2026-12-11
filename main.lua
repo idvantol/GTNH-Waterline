@@ -8,7 +8,7 @@ local function run(tier, threshold, debug)
     local redstones = {}
     local controller
 
-    --Auxiliaries Collection - no looping required
+    -- Auxiliaries Collection - no looping required
     for address, c in component.list() do
         if c == 'gt_machine' then
             local m = component.proxy(address)
@@ -36,7 +36,7 @@ local function run(tier, threshold, debug)
     while true do
         local currentTime = computer.uptime()
         if debug or currentTime - startTime > timer then
-            --Water Collection
+            -- Water Collection
             local fluids = subnet.getFluidsInNetwork()
             local waters = {}
             local lines = {}
@@ -63,7 +63,7 @@ local function run(tier, threshold, debug)
                 table.insert(waters, unknownWater)
             end
 
-            --Machine Disable
+            -- Machine Disable
             controller.setWorkAllowed(false)
             for name, m in pairs(machines) do
                 m.setWorkAllowed(false)
@@ -77,7 +77,7 @@ local function run(tier, threshold, debug)
                 lines[tier](mainnet, auxiliaries)
                 return true
             end
-            --Water Line
+            -- Water Line
             for i, w in ipairs(waters) do
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')

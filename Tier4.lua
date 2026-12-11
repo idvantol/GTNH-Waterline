@@ -10,31 +10,44 @@ local function run(me, aux)
     end
     local NaOH = me.getItemsInNetwork({label = 'Sodium Hydroxide Dust'})[1]
     
-    if HCl.size < 10000 or NaOH.size < 100 then
+    -- HCl check
+    if HCl and HCl.size < 10000 then
         local cpu = me.getCpus()
-        local HClCraft = me.getCraftables({label = 'Hydrochloric Acid'})
+        local HClCraft = me.getCraftables({label = 'Hydrochloric Acid'})[1]
         local isHClCrafting = false
-        local NaOHCraft = me.getCraftables({label = 'Sodium Hydroxide Dust'})
-        local isNaOHCrafting = false
 
         for i, c in ipairs(cpu) do
             local craftingOutput = c.cpu.finalOutput().label
             if craftingOutput == HClCraft.label then
                 isHClCrafting = true
-            elseif craftingOutput == NaOH.label then
-                isNaOHCrafting = true
             end
         end
 
         if isHClCrafting or (HCl.size < 10000 and HClCraft.request(1000).isComputing()) then
             print('Hydrochloric Acid is crafting')
         else
-            print('Failed to craft hydrochloric acid')
+            print('Failed to craft Hydrochloric Acid')
         end
+        
+    end
+
+    -- NaOH check
+    if NaOH and NaOH.size < 100 then
+        local cpu = me.getCpus()
+        local NaOHCraft = me.getCraftables({label = 'Sodium Hydroxide Dust'})[1]
+        local isNaOHCrafting = false
+
+        for i, c in ipairs(cpu) do
+            local craftingOutput = c.cpu.finalOutput().label
+            if craftingOutput == NaOH.label then
+                isNaOHCrafting = true
+            end
+        end
+
         if isNaOHCrafting or (NaOH.size < 100 and NaOHCraft.request(1000).isComputing()) then
             print('Sodium Hydroxide is crafting')
         else
-            print('Failed to craft sodium hydroxide')
+            print('Failed to craft Sodium Hydroxide')
         end
     end
 
