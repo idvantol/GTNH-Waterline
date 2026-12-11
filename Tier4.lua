@@ -54,7 +54,7 @@ local function run(me, aux)
             for k,t in pairs(aux[2]) do
                 local fluid = t.getFluidInTank(sides.east)
                 local solid = t.getAllStacks(sides.west)
-                if fluid and fluid[1].label == 'Hydrochloric Acid' then
+                if fluid and fluid[1] and fluid[1].label == 'Hydrochloric Acid' then
                     HClTransposer = t
                 elseif solid and solid.getAll()[1].label == 'Sodium Hydroxide Dust' then
                     NaOHTransposer = t

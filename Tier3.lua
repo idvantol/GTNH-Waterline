@@ -8,7 +8,7 @@ local function run(me, aux)
     local polyAlCl
     for k,t in pairs(aux[2]) do
         local fluid = t.getFluidInTank(sides.north)
-        if fluid and fluid[1].label == 'Polyaluminium Chloride' then
+        if fluid and fluid[1] and fluid[1].label == 'Polyaluminium Chloride' then
             polyAlCl = t
             break
         end

@@ -73,8 +73,8 @@ local function run(tier, threshold, debug)
                 controller.setWorkAllowed(lines[tier](mainnet, auxiliaries))
                 print('Manually running Step ' .. tier)
                 os.sleep(1)
-                lines[tier](mainnet, auxiliaries)
                 controller.setWorkAllowed(false)
+                lines[tier](mainnet, auxiliaries)
                 return true
             end
             --Water Line
