@@ -73,7 +73,9 @@ local function run(tier, threshold, debug)
                 controller.setWorkAllowed(lines[tier](mainnet, auxiliaries))
                 print('Manually running Step ' .. tier)
                 os.sleep(1)
-                return lines[tier](mainnet, auxiliaries)
+                lines[tier](mainnet, auxiliaries)
+                controller.setWorkAllowed(false)
+                return true
             end
             --Water Line
             for i, w in ipairs(waters) do
