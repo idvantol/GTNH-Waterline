@@ -16,7 +16,7 @@ local function run(tier, threshold, debug)
             if debug then
                 print(name, m.address)
             end
-            if name == 'multimachine.purifcationplant' then
+            if name == 'multimachine.purificationplant' then
                 controller = m
             elseif string.find(name, 'multimachine') ~= nil then
                 machines[name] = m
