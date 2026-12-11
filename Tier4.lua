@@ -68,9 +68,9 @@ local function run(me, aux)
         while pHSensor and phadjustment.hasWork() do
             local pHLow = pHSensor.getInput(sides.west) > 0
             local pHHigh = pHSensor.getInput(sides.east) > 0
-            if pHLow and HClTransposer then
+            if pHHigh and HClTransposer then
                 HClTransposer.transferFluid(sides.east, sides.down, 100)
-            elseif pHHigh and NaOHTransposer then
+            elseif pHLow and NaOHTransposer then
                 NaOHTransposer.transferItem(sides.west, sides.down, 10)
             else
                 print('pH is balanced')
