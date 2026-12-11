@@ -43,12 +43,17 @@ local function run(tier, threshold, debug)
             local unknownWater
             for i = 1, tier do
                 lines[i] = require('Tier' .. i)
+                if debug then
+                    print(lines[i])
+                end
                 if i < #fluids then
                     local f = fluids[i]
                     local waterNumber = tonumber(string.sub(f.label, -2, -2))
                     if waterNumber then
                         waters[waterNumber] = f
-                        --print(f.label)
+                        if debug then
+                            print(f.label)
+                        end
                     end
                 else
                     unknownWater = { amount = 0, label = 'Unknown Water (Grade ' .. i .. ')' }
@@ -64,7 +69,6 @@ local function run(tier, threshold, debug)
             end
 
             if debug then
-                print(lines)
                 lines[tier](mainnet, auxiliaries)
                 print('Manually running Step ' .. tier)
                 os.sleep(1)
