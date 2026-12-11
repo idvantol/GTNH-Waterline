@@ -32,7 +32,7 @@ local function run(tier, threshold, debug)
     local timer = 120
     while true do
         local currentTime = computer.uptime()
-        if currentTime - startTime > timer then
+        if debug or currentTime - startTime > timer then
             --Water Collection
             local fluids = subnet.getFluidsInNetwork()
             local waters = {}
@@ -61,7 +61,9 @@ local function run(tier, threshold, debug)
             end
 
             if debug then
+                lines[tier](mainnet, auxiliaries)
                 print('Manually running Step ' .. tier)
+                os.sleep(1)
                 return lines[tier](mainnet, auxiliaries)
             end
             --Water Line
