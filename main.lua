@@ -61,7 +61,7 @@ local function run(tier, threshold, debug)
             end
 
             if debug then
-                print('Running Step ' .. tier)
+                print('Manually running Step ' .. tier)
                 return lines[tier](mainnet, auxiliaries)
             end
             --Water Line
