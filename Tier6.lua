@@ -9,6 +9,7 @@ local function run(me, aux)
             local stacks = t.getAllStacks(sides.up)
             if stacks and stacks.getAll() then
                 lensTransposer = t
+                print(lensTransposer)
                 break
             end
         end
