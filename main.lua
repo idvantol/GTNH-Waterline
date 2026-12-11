@@ -44,7 +44,7 @@ local function run(tier, threshold, debug)
             for i = 1, tier do
                 lines[i] = require('Tier' .. i)
                 if debug then
-                    print(lines[i])
+                    print('Tier' .. i, lines[i])
                 end
                 if i < #fluids then
                     local f = fluids[i]
