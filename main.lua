@@ -79,7 +79,7 @@ local function run(tier, threshold, debug)
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')
                 if amount < threshold and lines[i](mainnet, auxiliaries) then
-                    --controller.setWorkAllowed(true)
+                    controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)
                     lines[i](mainnet, auxiliaries) --Management programs as applicable
