@@ -64,6 +64,7 @@ local function run(tier, threshold, debug)
             end
 
             if debug then
+                print(lines[tier])
                 lines[tier](mainnet, auxiliaries)
                 print('Manually running Step ' .. tier)
                 os.sleep(1)
