@@ -25,6 +25,7 @@ local function run(me, aux)
             if swapSensor.getInput(sides.down) > 0 then
                 print('Removing Lens')
                 lensTransposer.transferItem(sides.down, sides.up)
+                os.sleep(0.05)
                 print('Adding lens ' .. i)
                 lensTransposer.transferItem(sides.up, sides.down, 1, i)
                 if i < 9 then
@@ -33,7 +34,7 @@ local function run(me, aux)
                     i = 1
                 end
             end
-            os.sleep(1)
+            os.sleep(2)
         end
         return true
     else
