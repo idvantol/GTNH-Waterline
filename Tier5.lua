@@ -67,14 +67,8 @@ local function run(me, aux)
             coolantTransposer.transferFluid(sides.up, sides.down, 10^6)
             for i = 1,3 do
                 plasmaTransposer.transferFluid(sides.down, sides.up, 100)
-                if debug then
-                    print('Heating cycle ' .. i)
-                end
                 os.sleep(11)
                 coolantTransposer.transferFluid(sides.down, sides.up, 2000)
-                if debug then
-                    print('Cooling cycle ' .. i)
-                end
                 os.sleep(22)
             end
         else
