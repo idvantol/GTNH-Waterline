@@ -51,10 +51,10 @@ local function run(tier, threshold, debug)
                 end
                 if i < #fluids then
                     local f = fluids[i]
+                    print(f.label)
                     local waterNumber = tonumber(string.sub(f.label, -2, -2))
                     if waterNumber then
                         waters[waterNumber] = f
-                        print(f.label)
                     end
                 else
                     unknownWater = { amount = 0, label = 'Unknown Water (Grade ' .. i .. ')' }
