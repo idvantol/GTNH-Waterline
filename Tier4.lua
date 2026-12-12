@@ -61,12 +61,6 @@ local function run(me, aux)
         local NaOHTransposer
         if phadjustment.hasWork() then
             phadjustment.setWorkAllowed(false)
-            for k,r in pairs(aux[3]) do
-                if r.getInput(sides.east) > 0 or r.getInput(sides.west) > 0 then
-                    pHSensor = r
-                    break
-                end
-            end
             for k,t in pairs(aux[2]) do
                 local fluid = t.getFluidInTank(sides.east)
                 local solid = t.getAllStacks(sides.west)
@@ -74,6 +68,12 @@ local function run(me, aux)
                     HClTransposer = t
                 elseif solid and solid.getAll()[1].label == 'Sodium Hydroxide Dust' then
                     NaOHTransposer = t
+                end
+            end
+            for k,r in pairs(aux[3]) do
+                if r.getInput(sides.east) > 0 or r.getInput(sides.west) > 0 then
+                    pHSensor = r
+                    break
                 end
             end
         else

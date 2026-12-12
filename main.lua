@@ -1,6 +1,7 @@
 local function run(tier, threshold, debug)
     local component = require('component')
     local computer = require('computer')
+    local term = require('term')
     local mainnet = component.me_interface
     local subnet = component.me_controller
     local machines = {}
@@ -86,6 +87,9 @@ local function run(tier, threshold, debug)
                     controller.setWorkAllowed(false)
                     lines[i](mainnet, auxiliaries) --Management programs as applicable
                     isRunning = true
+                    if not debug then
+                        term.clear()
+                    end
                     break
                 else
                     print('Checking for other available steps')
@@ -93,6 +97,7 @@ local function run(tier, threshold, debug)
             end
             if not isRunning then
                 print('No makeup required\nChecking again in 5 minutes')
+                term.clear()
                 os.sleep(300)
             end
             startTime = currentTime
