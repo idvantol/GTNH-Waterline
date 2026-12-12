@@ -34,9 +34,11 @@ local function run(tier, threshold, debug)
 
     local startTime = computer.uptime()
     local timer = 120
+    local firstRun = true
     while true do
         local currentTime = computer.uptime()
-        if debug or currentTime - startTime > timer then
+        if debug or currentTime - startTime > timer or firstRun then
+            firstRun = false
             -- Water Collection
             local fluids = subnet.getFluidsInNetwork()
             local waters = {}
@@ -52,9 +54,7 @@ local function run(tier, threshold, debug)
                     local waterNumber = tonumber(string.sub(f.label, -2, -2))
                     if waterNumber then
                         waters[waterNumber] = f
-                        if debug then
-                            print(f.label)
-                        end
+                        print(f.label)
                     end
                 else
                     unknownWater = { amount = 0, label = 'Unknown Water (Grade ' .. i .. ')' }
