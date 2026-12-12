@@ -46,10 +46,10 @@ local function run(tier, threshold, debug)
             local unknownWater
             for i = 1, tier do
                 lines[i] = require('Tier' .. i)
-                    print('Tier' .. i, lines[i])
+                    --print('Tier' .. i, lines[i])
                 if i <= #fluids then
                     local f = fluids[i]
-                    print(f.label)
+                    --print(f.label)
                     local waterNumber = tonumber(string.sub(f.label, -2, -2))
                     if waterNumber then
                         waters[waterNumber] = f
@@ -90,6 +90,7 @@ local function run(tier, threshold, debug)
                     controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)
+                    controller.setWorkAllowed(false)
                     lines[i](mainnet, auxiliaries) --Management programs as applicable
                     isRunning = true
                     break
