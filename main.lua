@@ -82,7 +82,9 @@ local function run(tier, threshold, debug)
             for i, w in ipairs(waters) do
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')
-                if amount < threshold * 4^(energyTier[tier] - energyTier[i]) and lines[i](mainnet, auxiliaries) then
+                if not controller.hasWork() and
+                        amount < threshold * 4^(energyTier[tier] - energyTier[i]) and
+                        lines[i](mainnet, auxiliaries) then
                     controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)
