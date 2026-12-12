@@ -62,12 +62,6 @@ local function run(tier, threshold, debug)
                 table.insert(waters, unknownWater)
             end
 
-            -- Machine Disable
-            controller.setWorkAllowed(false)
-            for name, m in pairs(machines) do
-                m.setWorkAllowed(false)
-            end
-
             if debug then
                 controller.setWorkAllowed(lines[tier](mainnet, auxiliaries))
                 print('Manually running Step ' .. tier)
@@ -80,7 +74,6 @@ local function run(tier, threshold, debug)
             local isRunning = false
             for i, w in ipairs(waters) do
                 if controller.hasWork() then
-                    controller.setWorkAllowed(false)
                     isRunning = true
                     break
                 end
