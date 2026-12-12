@@ -22,6 +22,7 @@ local function run(me, aux)
 
         local i = 1
         while uvtreatment.hasWork() do
+            print(swapSensor.getInput(sides.down))
             if swapSensor.getInput(sides.down) > 0 then
                 lensTransposer.transferItem(sides.down, sides.up)
                 os.sleep(0.1)
