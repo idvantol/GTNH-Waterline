@@ -9,7 +9,7 @@ local function run(me, aux)
             local stacks = t.getAllStacks(sides.up)
             if stacks and stacks.getAll() then
                 lensTransposer = t
-                print(lensTransposer)
+                --print(lensTransposer)
                 break
             end
         end
@@ -30,6 +30,7 @@ local function run(me, aux)
                 if i < 9 then
                     i = i + 1
                 else
+                    lensTransposer.transferItem(sides.down, sides.up)
                     break
                 end
             end
