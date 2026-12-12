@@ -24,7 +24,7 @@ local function run(me, aux)
         while uvtreatment.hasWork() do
             if swapSensor.getInput(sides.down) > 0 then
                 lensTransposer.transferItem(sides.down, sides.up)
-                os.sleep(0.05)
+                os.sleep(0.1)
                 print('    Adding lens ' .. i)
                 lensTransposer.transferItem(sides.up, sides.down, 1, i)
                 if i < 9 then
