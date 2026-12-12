@@ -49,7 +49,7 @@ local function run(tier, threshold, debug)
                 if debug then
                     print('Tier' .. i, lines[i])
                 end
-                if i < #fluids then
+                if i <= #fluids then
                     local f = fluids[i]
                     print(f.label)
                     local waterNumber = tonumber(string.sub(f.label, -2, -2))
