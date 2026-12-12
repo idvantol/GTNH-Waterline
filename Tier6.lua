@@ -14,7 +14,7 @@ local function run(me, aux)
             end
         end
         for k,r in pairs(aux[3]) do
-            if r.getOutput(sides.up) > 0 then
+            if r.getInput(sides.up) > 0 then
                 swapSensor = r
                 break
             end
@@ -22,7 +22,7 @@ local function run(me, aux)
 
         local i = 1
         while uvtreatment.hasWork() do
-            print(swapSensor.address)
+            --print(swapSensor.address)
             if swapSensor.getInput(sides.down) > 0 then
                 lensTransposer.transferItem(sides.down, sides.up)
                 os.sleep(0.05)
