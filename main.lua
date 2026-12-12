@@ -79,22 +79,29 @@ local function run(tier, threshold, debug)
                 return true
             end
             -- Water Line
+            local isRunning = false
             for i, w in ipairs(waters) do
+                if controller.hasWork() then
+                    isRunning = true
+                    break
+                end
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')
-                if not controller.hasWork() and
-                        amount < threshold * 4^(energyTier[tier] - energyTier[i]) and
-                        lines[i](mainnet, auxiliaries) then
+                if amount < threshold * 4^(energyTier[tier] - energyTier[i]) and lines[i](mainnet, auxiliaries) then
                     controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)
                     lines[i](mainnet, auxiliaries) --Management programs as applicable
+                    isRunning = true
                     break
                 else
                     print('Checking for other available steps')
                 end
             end
-            print('All steps completed\nWaiting ' .. timer .. ' seconds until the next check')
+            if not isRunning then
+                print('No makeup required\nChecking again in 5 minutes')
+                os.sleep(300)
+            end
             startTime = currentTime
         else
             os.sleep(10)
