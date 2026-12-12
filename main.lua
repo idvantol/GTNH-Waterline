@@ -82,6 +82,7 @@ local function run(tier, threshold, debug)
             local isRunning = false
             for i, w in ipairs(waters) do
                 if controller.hasWork() then
+                    controller.setWorkAllowed(false)
                     isRunning = true
                     break
                 end
