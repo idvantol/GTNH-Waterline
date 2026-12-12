@@ -15,7 +15,7 @@ local function run(me, aux)
     end
 
     if not polyAlCl then
-        print('Polyaluminium Chloride not found on the north side of any transposer')
+        print('    Polyaluminium Chloride not found on the north side of any transposer')
         return false
     end
 
@@ -27,7 +27,7 @@ local function run(me, aux)
         flocculator.setWorkAllowed(true)
         return true
     else
-        print('Polyaluminium Chloride is replenishing')
+        print('    Polyaluminium Chloride is replenishing')
         return false
     end
 end

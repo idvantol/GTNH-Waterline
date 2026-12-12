@@ -19,9 +19,9 @@ local function run(me, aux)
         end
 
         if isPlasmaCrafting or (plasma.size < 10000 and plasmaCraft.request(1000).isComputing()) then
-            print('Helium Plasma is crafting')
+            print('    Helium Plasma is crafting')
         else
-            print('Failed to craft Helium Plasma')
+            print('    Failed to craft Helium Plasma')
         end
     end
 
@@ -40,9 +40,9 @@ local function run(me, aux)
         end
 
         if isCoolantCrafting or (coolant.size < 10000 and coolantCraft.request(1000).isComputing()) then
-            print('Super Coolant is crafting')
+            print('    Super Coolant is crafting')
         else
-            print('Failed to craft Super Coolant')
+            print('    Failed to craft Super Coolant')
         end
     end
 
@@ -67,8 +67,10 @@ local function run(me, aux)
             coolantTransposer.transferFluid(sides.up, sides.down, 10^6)
             for i = 1,3 do
                 plasmaTransposer.transferFluid(sides.down, sides.up, 100)
+                print('    Heating cycle ' .. i)
                 os.sleep(11)
                 coolantTransposer.transferFluid(sides.down, sides.up, 2000)
+                print('    Cooling cycle ' .. i)
                 os.sleep(22)
             end
         else

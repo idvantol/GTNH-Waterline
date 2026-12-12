@@ -26,9 +26,9 @@ local function run(me, aux)
         end
 
         if isHClCrafting or (HCl.size < 10000 and HClCraft.request(1000).isComputing()) then
-            print('Hydrochloric Acid is crafting')
+            print('    Hydrochloric Acid is crafting')
         else
-            print('Failed to craft Hydrochloric Acid')
+            print('    Failed to craft Hydrochloric Acid')
         end
         
     end
@@ -48,9 +48,9 @@ local function run(me, aux)
         end
 
         if isNaOHCrafting or (NaOH.size < 100 and NaOHCraft.request(1000).isComputing()) then
-            print('Sodium Hydroxide is crafting')
+            print('    Sodium Hydroxide is crafting')
         else
-            print('Failed to craft Sodium Hydroxide')
+            print('    Failed to craft Sodium Hydroxide')
         end
     end
 
@@ -85,22 +85,22 @@ local function run(me, aux)
             local pHLow = pHSensor.getInput(sides.west) > 0
             local pHHigh = pHSensor.getInput(sides.east) > 0
             if debug then
-                print('High', pHHigh, 'Low', pHLow)
+                --print('High', pHHigh, 'Low', pHLow)
             end
             if pHHigh and HClTransposer then
                 HClTransposer.transferFluid(sides.east, sides.down, 90)
             elseif pHLow and NaOHTransposer then
                 NaOHTransposer.transferItem(sides.west, sides.down, 9)
             else
-                print('pH is balanced')
+                print('    pH is balanced')
                 return true
             end
             os.sleep(1)
         end
-        print('pH adjustment failed')
+        print('    pH adjustment failed')
         return false
     else
-        print('Not enough chemical present')
+        print('    Not enough chemical present')
         return false
     end
 end

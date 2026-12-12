@@ -18,16 +18,16 @@ local function run(me, aux)
             end
         end
         if isAlreadyCrafting or carbonMeshCraft.request(10).isComputing() then
-            print('Carbon mesh is crafting')
+            print('    Carbon mesh is crafting')
             if carbonMesh.size > 0 then
                 clarifier.setWorkAllowed(true)
                 return true
             else
-                print('Carbon mesh not available yet')
+                print('    Carbon mesh not available yet')
                 return false
             end
         else
-            print('Carbon mesh is not crafting')
+            print('    Carbon mesh is not crafting')
             return false
         end
     else
