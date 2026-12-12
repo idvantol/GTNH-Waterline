@@ -31,7 +31,6 @@ local function run(me, aux)
                 if i < 9 then
                     i = i + 1
                 else
-                    lensTransposer.transferItem(sides.down, sides.up)
                     break
                 end
             end
