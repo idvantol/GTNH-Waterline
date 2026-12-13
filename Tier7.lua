@@ -72,7 +72,6 @@ local function run(me, aux)
         local signal
         for k,t in pairs(aux[2]) do
             local fluid = t.getFluidInTank(sides.down)
-            print(fluid)
             if fluid and fluid[1] and fluid[1].label == 'Helium' then
                 generalTransposer = t
                 print('generalTransposer: ' .. generalTransposer)
@@ -105,6 +104,7 @@ local function run(me, aux)
         if signal & 1 == 1 then
             print('    Sparging')
             local transferFluid = signal & 6
+            print('transferFluid: ' .. transferFluid)
             generalTransposer.transferFluid(sides.down, sides.up, gasTransferQuantity[transferFluid + 1], transferFluid)
         end
         return true
