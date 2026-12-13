@@ -8,7 +8,7 @@ local function run(tier, threshold, debug)
     local transposers = {}
     local redstones = {}
     local controller
-    local energyTier = {1, 1, 2, 2, 3, 3, 4, 5}
+    local energyTier = { 1, 1, 2, 2, 3, 3, 4, 5 }
 
     -- Auxiliaries Collection - no looping required
     for address, c in component.list() do
@@ -38,7 +38,10 @@ local function run(tier, threshold, debug)
     local firstRun = true
     while true do
         local currentTime = computer.uptime()
-        if debug or currentTime - startTime > timer or firstRun then
+        if not firstRun then
+            term.clear()
+        end
+        if currentTime - startTime > timer or firstRun then
             firstRun = false
             -- Water Collection
             local fluids = subnet.getFluidsInNetwork()
@@ -47,7 +50,7 @@ local function run(tier, threshold, debug)
             local unknownWater
             for i = 1, tier do
                 lines[i] = require('Tier' .. i)
-                    --print('Tier' .. i, lines[i])
+                --print('Tier' .. i, lines[i])
                 if i <= #fluids then
                     local f = fluids[i]
                     --print(f.label)
@@ -80,16 +83,13 @@ local function run(tier, threshold, debug)
                 end
                 local amount = w.amount
                 print(w.label .. ' level: ' .. amount .. ' mB')
-                if amount < threshold * 4^(energyTier[tier] - energyTier[i]) and lines[i](mainnet, auxiliaries) then
+                if amount < threshold * 4 ^ (energyTier[tier] - energyTier[i]) and lines[i](mainnet, auxiliaries) then
                     controller.setWorkAllowed(true)
                     print('Running Step ' .. i)
                     os.sleep(1)
                     controller.setWorkAllowed(false)
                     lines[i](mainnet, auxiliaries) --Management programs as applicable
                     isRunning = true
-                    if not debug then
-                        term.clear()
-                    end
                     break
                 else
                     print('Checking for other available steps')
@@ -97,7 +97,6 @@ local function run(tier, threshold, debug)
             end
             if not isRunning then
                 print('No makeup required\nChecking again in 5 minutes')
-                term.clear()
                 os.sleep(300)
             end
             startTime = currentTime
