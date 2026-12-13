@@ -73,8 +73,10 @@ local function run(me, aux)
             local fluid = t.getFluidInTank(sides.down)
             if fluid and fluid[1] and fluid[1].label == 'Helium' then
                 generalTransposer = fluid
+                print('generalTransposer: ' .. generalTransposer.address)
             elseif fluid and fluid[1] and fluid[1].label == 'Molten Superconductor Base UHV' then
                 superconductorTransposer = fluid
+                print('superconductorTransposer: ' .. superconductorTransposer.address)
             end
         end
         for k,r in pairs(aux[3]) do
