@@ -103,7 +103,7 @@ local function run(me, aux)
 
         if signal & 1 == 1 then
             print('    Sparging')
-            local transferFluid = signal & 6
+            local transferFluid = (signal & 6) >> 1
             print('transferFluid: ' .. transferFluid)
             generalTransposer.transferFluid(sides.down, sides.up, gasTransferQuantity[transferFluid + 1], transferFluid)
         end
