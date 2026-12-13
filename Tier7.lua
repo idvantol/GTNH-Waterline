@@ -70,11 +70,11 @@ local function run(me, aux)
         local superconductorTransposer
         local signal
         for k,t in pairs(aux[2]) do
-            local f = t.getFluidInTank(sides.down)
-            if f and f[1] and f[1].label == 'Helium' then
-                generalTransposer = f
-            elseif f and f[1] and f[1].label == 'Molten Superconductor Base UHV' then
-                superconductorTransposer = f
+            local fluid = t.getFluidInTank(sides.down)
+            if fluid and fluid[1] and fluid[1].label == 'Helium' then
+                generalTransposer = fluid
+            elseif fluid and fluid[1] and fluid[1].label == 'Molten Superconductor Base UHV' then
+                superconductorTransposer = fluid
             end
         end
         for k,r in pairs(aux[3]) do
@@ -101,7 +101,7 @@ local function run(me, aux)
         if signal & 1 == 1 then
             print('    Sparging')
             local transferFluid = signal & 6
-            generalTransposer.transferFluid(sides.down, sides.up, gasTransferQuantity[transferFluid], transferFluid - 1)
+            generalTransposer.transferFluid(sides.down, sides.up, gasTransferQuantity[transferFluid + 1], transferFluid)
         end
         return true
     else
