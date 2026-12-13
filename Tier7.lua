@@ -71,9 +71,9 @@ local function run(me, aux)
         local signal
         for k,t in pairs(aux[2]) do
             local f = t.getFluidInTank(sides.down)
-            if f and f[1].label == 'Helium' then
+            if f and f[1] and f[1].label == 'Helium' then
                 generalTransposer = f
-            elseif f and f[1].label == 'Molten Superconductor Base UHV' then
+            elseif f and f[1] and f[1].label == 'Molten Superconductor Base UHV' then
                 superconductorTransposer = f
             end
         end
