@@ -32,7 +32,7 @@ local function run(me, aux)
 
                 local isRequestComputing = false
                 if not isFluidCrafting then
-                    isRequestComputing = fluidCraft.request(1000).isComputing()
+                    isRequestComputing = fluidCraft.request(10000).isComputing()
                 end
 
                 if isFluidCrafting or isRequestComputing then
