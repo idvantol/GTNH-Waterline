@@ -13,10 +13,10 @@ local function run(me, aux)
     }
 
     for i, f in ipairs(fluids) do
-        print('    ' .. f.label .. ' level check')
+        --print('    ' .. f.label .. ' level check')
         f.fluid = me.getFluidInNetwork(f.name)
         if f.fluid.size < 10000 and me.getCraftables({label = f.label}) then
-            print('    Attempting to craft ' .. f.label)
+            --print('    Attempting to craft ' .. f.label)
             local cpu = me.getCpus()
             local fluidCraft = me.getCraftables({label = f.label})[1]
             local isFluidCrafting = false
@@ -30,12 +30,7 @@ local function run(me, aux)
                     end
                 end
 
-                local isRequestComputing = false
-                if not isFluidCrafting then
-                    isRequestComputing = fluidCraft.request(10000).isComputing()
-                end
-
-                if isFluidCrafting or isRequestComputing then
+                if isFluidCrafting or not fluidCraft.request(10000).hasFailed() then
                     print('    ' .. f.label .. ' is crafting')
                 else
                     print('    Failed to craft ' .. f.label)

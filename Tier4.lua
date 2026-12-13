@@ -19,7 +19,7 @@ local function run(me, aux)
             end
         end
 
-        if isHClCrafting or (HCl.size < 10000 and HClCraft.request(1000).isComputing()) then
+        if isHClCrafting or (HCl.size < 10000 and not HClCraft.request(1000).hasFailed()) then
             print('    Hydrochloric Acid is crafting')
         else
             print('    Failed to craft Hydrochloric Acid')
@@ -41,7 +41,7 @@ local function run(me, aux)
             end
         end
 
-        if isNaOHCrafting or (NaOH.size < 100 and NaOHCraft.request(1000).isComputing()) then
+        if isNaOHCrafting or (NaOH.size < 100 and not NaOHCraft.request(1000).hasFailed()) then
             print('    Sodium Hydroxide is crafting')
         else
             print('    Failed to craft Sodium Hydroxide')

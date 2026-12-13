@@ -18,7 +18,7 @@ local function run(me, aux)
             end
         end
 
-        if isPlasmaCrafting or (plasma.size < 10000 and plasmaCraft.request(1000).isComputing()) then
+        if isPlasmaCrafting or (plasma.size < 10000 and not plasmaCraft.request(1000).hasFailed()) then
             print('    Helium Plasma is crafting')
         else
             print('    Failed to craft Helium Plasma')
@@ -39,7 +39,7 @@ local function run(me, aux)
             end
         end
 
-        if isCoolantCrafting or (coolant.size < 10000 and coolantCraft.request(1000).isComputing()) then
+        if isCoolantCrafting or (coolant.size < 10000 and not coolantCraft.request(1000).hasFailed()) then
             print('    Super Coolant is crafting')
         else
             print('    Failed to craft Super Coolant')

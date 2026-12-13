@@ -17,7 +17,7 @@ local function run(me, aux)
                 break
             end
         end
-        if isAlreadyCrafting or carbonMeshCraft.request(10).isComputing() then
+        if isAlreadyCrafting or not carbonMeshCraft.request(10).hasFailed() then
             print('    Carbon mesh is crafting')
             if carbonMesh.size > 0 then
                 clarifier.setWorkAllowed(true)
