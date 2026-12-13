@@ -38,10 +38,11 @@ local function run(tier, threshold, debug)
     local firstRun = true
     while true do
         local currentTime = computer.uptime()
-        if not firstRun then
-            term.clear()
-        end
+        
         if currentTime - startTime > timer or firstRun then
+            if not firstRun then
+            term.clear()
+            end
             firstRun = false
             -- Water Collection
             local fluids = subnet.getFluidsInNetwork()
