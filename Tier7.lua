@@ -21,8 +21,9 @@ local function run(me, aux)
     }
 
     for i, entry in ipairs(fluids) do
-        print(entry.Name .. ' level check')
+        print('    ' .. entry.name .. ' level check')
         if entry.fluid and entry.fluid.size < 10000 then
+            print('    Attempting to craft ' .. entry.name)
             local cpu = me.getCpus()
             local fluidCraft = me.getCraftables({label = entry.name})[1]
             local isFluidCrafting = false
