@@ -21,6 +21,7 @@ local function run(me, aux)
     }
 
     for i, entry in ipairs(fluids) do
+        print(entry.Name .. ' level check')
         if entry.fluid and entry.fluid.size < 10000 then
             local cpu = me.getCpus()
             local fluidCraft = me.getCraftables({label = entry.name})[1]
@@ -94,7 +95,7 @@ local function run(me, aux)
             print('    Settlement')
             return true
         end
-        
+
         if signal >> 2 == 1 then
             print('    Extraction')
             generalTransposer.transferFluid(sides.down, sides.up, 4608, 4)
