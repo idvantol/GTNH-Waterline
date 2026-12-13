@@ -2,13 +2,7 @@ local function run(me, aux)
     local sides = require('sides')
     local phadjustment = aux[1]['multimachine.purificationunitphadjustment']
     local fluids = me.getFluidsInNetwork({label = 'Hydrochloric Acid'})
-    local HCl
-    for k,f in pairs(fluids) do
-        if f.label == 'Hydrochloric Acid' then
-            HCl = f
-            break
-        end
-    end
+    local HCl = me.getFluidInNetwork('hydrochloricacid_gt5u')
     local NaOH = me.getItemsInNetwork({label = 'Sodium Hydroxide Dust'})[1]
     
     -- HCl check

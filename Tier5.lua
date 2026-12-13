@@ -1,8 +1,8 @@
 local function run(me, aux)
     local sides = require('sides')
     local plasmaheater = aux[1]['multimachine.purificationunitplasmaheater']
-    local plasma = me.getFluidsInNetwork({label = 'Helium Plasma'})[1]
-    local coolant = me.getFluidsInNetwork({label = 'Super Coolant'})[1]
+    local plasma = me.getFluidInNetwork('plasma.helium')
+    local coolant = me.getFluidsInNetwork('supercoolant')
 
     -- Helium Plasma check
     if plasma and plasma.size < 10000 then
