@@ -1,6 +1,6 @@
 local function run(me, aux)
     local sides = require('sides')
-    local degasser = aux[1]['multimachine.purificationunitdegasser'] --update based on name
+    local degasifier = aux[1]['multimachine.purificationunitdegasifier']
     local helium = me.getFluidsInNetwork({label = 'Helium'})[1]
     local neon = me.getFluidsInNetwork({label = 'Neon'})[1]
     local krypton = me.getFluidsInNetwork({label = 'Krypton'})[1]
@@ -48,7 +48,7 @@ local function run(me, aux)
             else
                 print('    ' .. entry.name .. ' is not craftable')
             end
-        elseif not entry.fluid or not entry.fluid.size > 0 then
+        elseif not entry.fluid or entry.fluid.size == 0 then
             print('    ' .. entry.name .. ' is not present in the ME network')
             viability = false
         end
@@ -58,47 +58,54 @@ local function run(me, aux)
         return false
     end
 
-    if degasser.hasWork() then
-        gasTransferQuantity = {
+    if degasifier.hasWork() then
+        local gasTransferQuantity = {
             10000,
             7500,
             5000,
             2500
         }
-        degasser.setWorkAllowed(false)
+        degasifier.setWorkAllowed(false)
         local generalTransposer
         local superconductorTransposer
         local signal
         for k,t in pairs(aux[2]) do
-            --update based on geometry
+            local f = t.getFluidInTank(sides.down)
+            if f and f[1].label == 'Helium' then
+                generalTransposer = f
+            elseif f and f[1].label == 'Molten Superconductor Base UHV' then
+                superconductorTransposer = f
+            end
         end
         for k,r in pairs(aux[3]) do
-            --update based on geometry
-            signal = r.getInput()
+            if r.getInput(sides.down) > 0 then
+                signal = r.getInput(sides.up)
+            end
         end
         
-        if signal & 0 == 0 then
+        if signal == 0 then
             print('    Overload')
-            --generalTransposer.transferFluid(6)
+            generalTransposer.transferFluid(sides.down, sides.up, 10000, 5)
             return true
         elseif signal >> 3 == 1 then
             print('    Settlement')
             return true
-        end
-
-        if signal >> 2 == 1 then
+        elseif signal >> 2 == 1 then
             print('    Extraction')
-            --generalTransposer.transferFluid(5)
+            generalTransposer.transferFluid(sides.down, sides.up, 4608, 4)
         elseif signal >> 1 == 1 then
             print('    Deionization')
-            --superconductorTransposer.transferFluid()
-        else
+            superconductorTransposer.transferFluid(sides.down, sides.up, 1440)
+        end
+
+        if signal & 1 == 1 then
             print('    Sparging')
-            local transferFLuid = signal & 6
-            --generalTransposer.transferFluid(transferFluid, gasTransferQuantity[transferFluid])
-        end        
+            local transferFluid = signal & 6
+            generalTransposer.transferFluid(sides.down, sides.up, gasTransferQuantity[transferFluid], transferFluid - 1)
+        end
+        return true
     else
-        degasser.setWorkAllowed(true)
+        degasifier.setWorkAllowed(true)
         return true
     end
 
