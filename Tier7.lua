@@ -96,11 +96,11 @@ local function run(me, aux)
             return true
         end
 
-        if signal >> 2 == 1 then
+        if signal & 4 == 4 then
             print('    Extraction')
             generalTransposer.transferFluid(sides.down, sides.up, 4608, 4)
         end
-        if signal >> 1 == 1 then
+        if signal & 2 == 2 then
             print('    Deionization')
             superconductorTransposer.transferFluid(sides.down, sides.up, 1440)
         end
