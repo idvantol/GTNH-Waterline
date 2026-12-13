@@ -93,14 +93,16 @@ local function run(me, aux)
         elseif signal >> 3 == 1 then
             print('    Settlement')
             return true
-        elseif signal >> 2 == 1 then
+        end
+        
+        if signal >> 2 == 1 then
             print('    Extraction')
             generalTransposer.transferFluid(sides.down, sides.up, 4608, 4)
-        elseif signal >> 1 == 1 then
+        end
+        if signal >> 1 == 1 then
             print('    Deionization')
             superconductorTransposer.transferFluid(sides.down, sides.up, 1440)
         end
-
         if signal & 1 == 1 then
             print('    Sparging')
             local transferFluid = (signal & 6) >> 1
