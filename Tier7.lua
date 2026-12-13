@@ -48,7 +48,8 @@ local function run(me, aux)
             else
                 print('    ' .. entry.name .. ' is not craftable')
             end
-        elseif not entry.fluid or entry.fluid.size == 0 then
+        end
+        if not entry.fluid or entry.fluid.size == 0 then
             print('    ' .. entry.name .. ' is not present in the ME network')
             viability = false
         end
@@ -72,10 +73,10 @@ local function run(me, aux)
         for k,t in pairs(aux[2]) do
             local fluid = t.getFluidInTank(sides.down)
             if fluid and fluid[1] and fluid[1].label == 'Helium' then
-                generalTransposer = fluid
+                generalTransposer = t
                 print('generalTransposer: ' .. generalTransposer.address)
             elseif fluid and fluid[1] and fluid[1].label == 'Molten Superconductor Base UHV' then
-                superconductorTransposer = fluid
+                superconductorTransposer = t
                 print('superconductorTransposer: ' .. superconductorTransposer.address)
             end
         end
