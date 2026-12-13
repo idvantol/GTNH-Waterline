@@ -7,7 +7,7 @@ local function run(me, aux)
         local swapSensor
         for k,t in pairs(aux[2]) do
             local stacks = t.getAllStacks(sides.up)
-            if stacks and stacks.getAll() then
+            if stacks and #stacks.getAll() == 26 then
                 lensTransposer = t
                 --print(lensTransposer)
                 break
